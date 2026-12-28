@@ -10,7 +10,7 @@ import docker
 import os
 import shutil
 import tempfile
-from audit import AuditLogger
+from sandbox.audit import AuditLogger
 
 # Разрешённые директории (env CSR_ALLOWED_ROOTS, разделитель ":", дефолт ~/analysis)
 # Allowed directories for analysis (env CSR_ALLOWED_ROOTS, ":" separated)
