@@ -18,20 +18,20 @@ def analyze_file(target_file: str, skill_id: str):
     """Запускает анализ файла через указанный навык"""
     # Проверяем существование файла
     if not os.path.isfile(target_file):
-        print(f"❌ Файл не найден: {target_file}")
+        print(f"❌ Файл не найден: {target_file}", file=sys.stderr)
         sys.exit(1)
     
     # Проверяем наличие навыка
     if skill_id not in SKILLS:
-        print(f"❌ Навык '{skill_id}' не найден.")
-        print(f"📋 Доступные навыки: {', '.join(SKILLS.keys())}")
+        print(f"❌ Навык '{skill_id}' не найден.", file=sys.stderr)
+        print(f"📋 Доступные навыки: {', '.join(SKILLS.keys())}", file=sys.stderr)
         sys.exit(1)
     
     skill = SKILLS[skill_id]
-    print(f" Запуск анализа: {skill['name']}")
-    print(f"📁 Файл: {target_file}")
-    print(f"🔒 Режим: Изолированная песочница")
-    print("-" * 50)
+    print(f"🚀 Запуск анализа: {skill['name']}", file=sys.stderr)
+    print(f"📁 Файл: {target_file}", file=sys.stderr)
+    print(f"🔒 Режим: Изолированная песочница", file=sys.stderr)
+    print("-" * 50, file=sys.stderr)
     
     # Запускаем песочницу
     try:
@@ -41,9 +41,9 @@ def analyze_file(target_file: str, skill_id: str):
         print("✅ РЕЗУЛЬТАТ АНАЛИЗА:")
         print("=" * 50)
         print(result)
-        print("\n📝 Audit Log обновлен: audit.log")
+        print("\n📝 Audit Log обновлен: audit.log", file=sys.stderr)
     except Exception as e:
-        print(f"\n❌ Ошибка: {e}")
+        print(f"\n❌ Ошибка: {e}", file=sys.stderr)
         sys.exit(1)
 
 def list_skills():
