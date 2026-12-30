@@ -2,9 +2,6 @@
 
 **Sandbox-First MCP Server для безопасного реверс-инжиниринга**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-
 ## 🎯 Что это?
 
 Cyber Skill Router — это MCP-сервер, который позволяет ИИ-агентам (Claude, Cursor, Windsurf) безопасно выполнять задачи реверс-инжиниринга в **полностью изолированных Docker-контейнерах**.
@@ -12,12 +9,13 @@ Cyber Skill Router — это MCP-сервер, который позволяе�
 ### Ключевые особенности
 
 - 🔒 **Sandbox-First**: Каждое действие выполняется в изолированном контейнере без доступа к сети
-- ️ **Zero-Trust**: Read-only файловая система, ограничение памяти, запрет повышения привилегий
+- 🛡️ **Zero-Trust**: Read-only файловая система, ограничение памяти, запрет повышения привилегий
 - 📦 **Декларативные навыки**: Добавляйте новые навыки через YAML-файлы без изменения кода
 - 🤖 **MCP-совместимость**: Работает с Claude Desktop, Cursor, Windsurf
 - ⚡ **CLI-интерфейс**: Запуск анализа одной командой без ИИ-агента
 - 📜 **Audit Log**: Автоматический журнал всех действий для юридической чистоты
 - ⚖️ **Этика по умолчанию**: White-hat only, образовательные цели и легальный аудит
+
 ## 🛡️ Модель безопасности / Security Model
 
 - 🐳 **Sandbox-First**: каждое действие — в изолированном контейнере: без сети,
@@ -28,14 +26,21 @@ Cyber Skill Router — это MCP-сервер, который позволяе�
 - 🧬 **Один файл**: в контейнер попадает только целевой файл
 - 🧼 **Санация вывода**: вывод — недоверенные данные в маркерах `UNTRUSTED OUTPUT`
 
-📄 Полная модель угроз: [THREAT_MODEL.md](THREAT_MODEL.md)
+📄 Полная модель угроз: THREAT_MODEL.md
+
 ## 🚀 Быстрый старт
+
 ### 0. Папка анализа
 
-    mkdir -p ~/analysis
+```bash
+mkdir -p ~/analysis
+```
 
 Сюда кладите файлы для анализа (или задайте свои папки в `CSR_ALLOWED_ROOTS`).
+
 ### 1. Установка зависимостей
+
+**Из репозитория:**
 
 ```bash
 git clone https://github.com/Julia7856/cyber-skill-mcp.git
@@ -43,10 +48,21 @@ cd cyber-skill-mcp
 pip install -e .
 ```
 
-### 2. Сборка Docker-образа
+**Или установка из PyPI (без клона):**
+
+```bash
+pip install cyber-skill-mcp
+```
+
+Docker-образы навыков собираются из репозитория (шаг 2).
+
+### 2. Сборка Docker-образов
 
 ```bash
 docker build -t cyber-skill/apk-tools:latest docker/apk-tools/
+docker build -t cyber-skill/js-tools:latest docker/js-tools/
+docker build -t cyber-skill/pe-tools:latest docker/pe-tools/
+docker build -t cyber-skill/elf-tools:latest registry/binary/docker/elf-tools/
 ```
 
 ### 3. Настройка MCP-клиента
@@ -77,6 +93,13 @@ python cli.py list
 python cli.py analyze app.apk --skill apk_reverse_001
 ```
 
+После установки из PyPI доступна и короткая команда:
+
+```bash
+cyber-skill-mcp list
+cyber-skill-mcp analyze app.apk --skill apk_reverse_001
+```
+
 ## 📜 Audit Log (Журнал аудита)
 
 Каждый анализ автоматически записывается в файл `audit.log` в корне проекта.
@@ -97,28 +120,31 @@ python cli.py analyze app.apk --skill apk_reverse_001
 ## 📦 Доступные навыки
 
 ### 📱 Мобильные приложения
-* **`apk_reverse_001`** — Android APK Reverse Engineering
-  * Извлечение `AndroidManifest.xml`
-  * Декомпиляция Java/Kotlin кода
-  * Поиск чувствительных строк, API-ключей и URL
+
+- **`apk_reverse_001`** — Android APK Reverse Engineering
+  - Извлечение `AndroidManifest.xml`
+  - Декомпиляция Java/Kotlin кода
+  - Поиск чувствительных строк, API-ключей и URL
 
 ### 💻 Бинарные файлы (Reverse Engineering)
-* **`elf_reverse_001`** — Linux ELF Binary Analysis
-  * Анализ структуры ELF-заголовков
-  * Проверка динамических библиотек (ldd)
-  * Дизассемблирование и поиск строк
-* **`pe_analysis_001`** — Windows PE File Analysis
-  * Парсинг PE-заголовков
-  * Поиск подозрительных импортов (VirtualAlloc, CreateRemoteThread)
-  * Извлечение строк и скрытых URL
+
+- **`elf_reverse_001`** — Linux ELF Binary Analysis
+  - Анализ структуры ELF-заголовков
+  - Проверка динамических библиотек (ldd)
+  - Дизассемблирование и поиск строк
+- **`pe_analysis_001`** — Windows PE File Analysis
+  - Парсинг PE-заголовков
+  - Поиск подозрительных импортов (VirtualAlloc, CreateRemoteThread)
+  - Извлечение строк и скрытых URL
 
 ### 🌐 Веб-безопасность
-* **`js_deobfuscate_001`** — JavaScript Deobfuscation
-  * Анализ обфусцированного JS-кода
-  * Поиск подозрительных паттернов (`eval`, `Function`, `unescape`)
-  * Извлечение скрытых ссылок и токенов
 
-## ️ Добавление нового навыка
+- **`js_deobfuscate_001`** — JavaScript Deobfuscation
+  - Анализ обфусцированного JS-кода
+  - Поиск подозрительных паттернов (`eval`, `Function`, `unescape`)
+  - Извлечение скрытых ссылок и токенов
+
+## 🛠️ Добавление нового навыка
 
 1. Создайте YAML-файл в `registry/`:
 
@@ -133,7 +159,7 @@ sandbox:
 
 workflow:
   - step: 1
-    action: "echo 'War 1' && my-command <target>"
+    action: "echo 'Шаг 1' && my-command <target>"
 ```
 
 2. Создайте Dockerfile в `docker/my-tools/`
@@ -143,19 +169,21 @@ workflow:
 ## ⚠️ Этический дисклеймер
 
 Этот инструмент предназначен **исключительно** для:
+
 - ✅ Образовательных целей
 - ✅ Анализа собственных файлов
 - ✅ CTF-задач и исследований безопасности
 - ✅ Легального аудита с явного согласия владельца
 
 **Запрещено использовать для:**
+
 - ❌ Несанкционированного доступа к чужим системам
 - ❌ Вредоносных действий
 - ❌ Нарушения законов
 
 ## 📄 Лицензия
 
-MIT License - см. файл LICENSE
+MIT License — см. файл LICENSE
 
 ---
 
