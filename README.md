@@ -117,6 +117,12 @@ cyber-skill-mcp analyze app.apk --skill apk_reverse_001
 Это обеспечивает полную прозрачность действий при сохранении конфиденциальности данных.
 
 ## 📂 Структура проекта
+server/    — MCP-сервер (main.py)
+sandbox/   — песочница Docker (manager.py) и аудит (audit.py)
+registry/  — YAML-навыки (mobile, binary, web) + Dockerfile elf-tools
+docker/    — Dockerfile инструментов (apk, js, pe)
+tests/     — смоук-тест
+cli.py     — CLI-интерфейс
 ## 📦 Доступные навыки
 
 ### 📱 Мобильные приложения
