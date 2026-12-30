@@ -27,3 +27,4 @@ Thumbs.db
 workspace/
 *.apk
 *.elf
+audit.log
