@@ -9,6 +9,7 @@ Zero-Trust: isolation, read-only, no network, single-file mount.
 import docker
 import os
 import shutil
+import sys
 import tempfile
 from sandbox.audit import AuditLogger
 
@@ -22,10 +23,8 @@ ALLOWED_ROOTS = [
 
 DEFAULT_TIMEOUT = 60  # секунд / seconds
 
-
 class SandboxError(Exception):
     """Ошибка песочницы / Sandbox error"""
-
 
 class SandboxManager:
     def __init__(self, skill_config: dict):
@@ -92,7 +91,7 @@ class SandboxManager:
             os.chmod(tmp_dir, 0o755)  # доступно для nobody в контейнере / readable by nobody
             os.chmod(dst, 0o644)
 
-            print(f"🔒 Запуск в изолированной среде / Isolated run: {image_name}")
+            print(f"🔒 Запуск в изолированной среде / Isolated run: {image_name}", file=sys.stderr)
             container = self.client.containers.create(
                 image_name,
                 command=["sh", "-c", full_script],
