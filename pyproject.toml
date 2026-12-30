@@ -1,20 +1,36 @@
 [project]
 name = "cyber-skill-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sandbox-First MCP Server для безопасного реверс-инжиниринга"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Julia7856"}]
 requires-python = ">=3.10"
+keywords = ["mcp", "security", "sandbox", "reverse-engineering", "docker"]
 dependencies = [
     "mcp>=1.0.0,<2",
     "pyyaml>=6.0",
     "docker>=7.0.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Julia7856/cyber-skill-mcp"
+Repository = "https://github.com/Julia7856/cyber-skill-mcp"
+Issues = "https://github.com/Julia7856/cyber-skill-mcp/issues"
+
+[project.scripts]
+cyber-skill-mcp = "cli:main"
+
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+py-modules = ["cli"]
+
 [tool.setuptools.packages.find]
-include = ["server*", "sandbox*"]
+include = ["server*", "sandbox*", "registry*"]
+exclude = ["registry.binary.docker*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
